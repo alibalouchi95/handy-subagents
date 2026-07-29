@@ -1,4 +1,3 @@
-```markdown
 # Handy Subagents
 
 > A production-oriented open-source library of autonomous AI subagents with human-in-the-loop workflows, built for [OpenCode](https://opencode.ai) — for software engineering, automation, and complex workflow orchestration.
@@ -13,23 +12,32 @@
 
 ## Table of Contents
 
-- [Overview](#overview)
-- [Why Handy Subagents](#why-handy-subagents)
-- [Core Philosophy](#core-philosophy)
-- [Human-In-The-Loop Workflow](#human-in-the-loop-workflow)
-- [Reliability Architecture](#reliability-architecture)
-- [Repository Structure](#repository-structure)
-- [Standard Subagent Structure](#standard-subagent-structure)
-- [Available Subagents](#available-subagents)
-- [Prerequisites](#prerequisites)
-- [Installation & Quickstart](#installation--quickstart)
-- [Usage Example](#usage-example)
-- [Who Is This For](#who-is-this-for)
-- [Roadmap](#roadmap)
-- [Contributing](#contributing)
-- [Security](#security)
-- [License](#license)
-- [Vision](#vision)
+- [Handy Subagents](#handy-subagents)
+  - [Table of Contents](#table-of-contents)
+  - [Overview](#overview)
+  - [Why Handy Subagents](#why-handy-subagents)
+  - [Core Philosophy](#core-philosophy)
+    - [AI Should Not Guess](#ai-should-not-guess)
+  - [Human-In-The-Loop Workflow](#human-in-the-loop-workflow)
+  - [Reliability Architecture](#reliability-architecture)
+    - [Persistent State](#persistent-state)
+    - [Checkpoint Recovery](#checkpoint-recovery)
+    - [Reusable Decisions](#reusable-decisions)
+  - [Repository Structure](#repository-structure)
+  - [Standard Subagent Structure](#standard-subagent-structure)
+  - [Available Subagents](#available-subagents)
+  - [Prerequisites](#prerequisites)
+  - [Installation \& Quickstart](#installation--quickstart)
+  - [Usage Example](#usage-example)
+  - [Who Is This For](#who-is-this-for)
+  - [Roadmap](#roadmap)
+    - [Agent Ecosystem](#agent-ecosystem)
+    - [Agent Infrastructure](#agent-infrastructure)
+    - [Developer Experience](#developer-experience)
+  - [Contributing](#contributing)
+  - [Security](#security)
+  - [License](#license)
+  - [Vision](#vision)
 
 ---
 
@@ -206,6 +214,7 @@ Human input becomes reusable project knowledge, but it's tracked in two distinct
 Example:
 
 `answers/Q-001.json`
+
 ```json
 {
   "question_id": "Q-001",
@@ -216,6 +225,7 @@ Example:
 ```
 
 `decisions/D-001.json`
+
 ```json
 {
   "decision_id": "D-001",
@@ -266,7 +276,7 @@ handy-subagents/
 Every subagent in this repo follows the same layout so they're predictable to install, read, and contribute to:
 
 | File/Folder | Purpose |
-|---|---|
+| --- | --- |
 | `README.md` | Human-facing docs: purpose, inputs, outputs, how to install and invoke it |
 | `manifest.json` | Repo-only metadata — name, slug, category, status, **version**, tags. Used for indexing this repo, not consumed by OpenCode |
 | `agent.md` | The actual OpenCode agent definition (YAML frontmatter + system prompt) — this is the file OpenCode loads |
@@ -410,6 +420,7 @@ A full worked example, from initial prompt to final execution plan, is available
 ## Roadmap
 
 ### Agent Ecosystem
+
 - Project Engineering Orchestrator
 - Code Review Agent
 - Architecture Review Agent
@@ -418,6 +429,7 @@ A full worked example, from initial prompt to final execution plan, is available
 - Product Discovery Agent
 
 ### Agent Infrastructure
+
 - Standard agent templates
 - Agent evaluation framework
 - Workflow/schema validation tooling
@@ -425,6 +437,7 @@ A full worked example, from initial prompt to final execution plan, is available
 - Shared decision store across subagents
 
 ### Developer Experience
+
 - CLI helper for installing subagents (`handy-subagents add <name>`)
 - Workflow visualization
 - Local execution/testing tools
@@ -477,4 +490,3 @@ It is:
 - better engineering practices
 
 Handy Subagents is an exploration of how humans and AI can build better software together.
-```
